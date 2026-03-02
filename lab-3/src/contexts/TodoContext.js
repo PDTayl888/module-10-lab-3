@@ -12,16 +12,16 @@ const addTodo = (text) => {
     setTodos([...todos, {id: Date.now(), text, activeStatus: true  }])
 }
 
-const toggleTodo = (id) = {
-    setTodos()
+const toggleTodo = (id) => {
+    setTodos(todos.map(todo => todo.id === id ? { ...todo, activeStatus: !todo.activeStatus} : todo));
 }
 
 const deleteTodo = () => {
-
+    setTodos(todos.filter(todo => todo.id !== id))
 }
 
 const editTodo = () => {
-
+    setTodos(todos.map(todo => todo.id === id ? { ...todo, text: newText} : todo));
 }
 
 const clearCompleted = () => {
