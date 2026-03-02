@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 
-import { TodoContext } from "../contexts/TodoContext";
-import { FilterContext } from "../contexts/FilterContext";
+import { TodoContext } from "../contexts/TodoContext.jsx";
+import { FilterContext } from "../contexts/FilterContext.jsx";
 
 import TodoItem from "./TodoItem";
 
@@ -22,17 +22,17 @@ const TodoList = () => {
       <button onClick={() => setFilter("active")}>ACTIVE</button>
       <button onClick={() => setFilter("completed")}>COMPLETED</button>
     </div>
+
     <p>TODOS LIST</p>
+
     <ul>
     {filteredTodos.map((todo) => (
         <TodoItem key={todo.id} todo={todo} />
-    )
+    ))}
+    </ul>
+    <button onClick={clearCompleted}>CLEAR COMPLETED</button>
+    </>
   );
 };
 
-
-    </ul>
-
-    </>
-  );
-}
+export default TodoList;

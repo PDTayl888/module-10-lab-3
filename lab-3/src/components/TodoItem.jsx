@@ -1,5 +1,5 @@
 import { useState, useContext } from "react";
-import { TodoContext } from "../contexts/TodoContext";
+import { TodoContext } from "../contexts/TodoContext.jsx";
 
 
 const TodoItem = ({ todo }) => {
